@@ -140,8 +140,3 @@ The main objective of this project is to simplify student record management thro
 
 Student Management System — Python Project
 
-## 🌐 Live Demo
-
-Try the application here:
-
-[Student Management System](https://student-management-system-73vkxndpdv8pybinwtktmi.streamlit.app)
