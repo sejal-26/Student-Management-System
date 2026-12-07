@@ -4,6 +4,11 @@
 
 A web-based Student Management System built using **Python, Streamlit, and SQLite**. It provides an easy-to-use interface for managing student records, attendance, academic results, and student accounts.
 
+## 🌐 Live Demo
+
+Try the application here:
+
+[Student Management System](https://student-management-system-73vkxndpdv8pybinwtktmi.streamlit.app)
 
 ## ✨ Features
 
