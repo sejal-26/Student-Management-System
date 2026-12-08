@@ -1,5 +1,7 @@
 
 
+
+
 import streamlit as st
 import pandas as pd
 import sqlite3
@@ -116,40 +118,14 @@ def display_flash_message():
 display_flash_message()
 
 
-# ---------------- FIRST-TIME ADMIN SETUP ----------------
+# ---------------- LOGIN AND ADMIN SIGN UP ----------------
 
-if not admin_exists():
-
-    left, center, right = st.columns([1, 1.5, 1])
-    with center, st.container(border=True):
-        st.markdown('<div class="login-heading"><div class="login-logo">S</div><div class="section-kicker">Administrator setup</div><h2>Create your account</h2><p>Set up the administrator account to get started.</p></div>', unsafe_allow_html=True)
-        with st.form("admin_form"):
-            username = st.text_input("Admin Username")
-            password = st.text_input("Password", type="password")
-            confirm_password = st.text_input("Confirm Password", type="password")
-            submit_admin = st.form_submit_button("Create Admin", use_container_width=True)
-
-        if submit_admin:
-            if username.strip() and password and confirm_password:
-                if password == confirm_password:
-                    try:
-                        create_admin(username.strip(), password)
-                        queue_message("success", "Admin account created successfully!")
-                        st.rerun()
-                    except sqlite3.IntegrityError:
-                        st.error("Username already exists!")
-                else:
-                    st.error("Passwords do not match!")
-            else:
-                st.warning("Please fill all fields!")
-
-# ---------------- LOGIN ----------------
-
-elif not st.session_state["logged_in"]:
+if not st.session_state["logged_in"]:
 
     left, center, right = st.columns([1, 1.45, 1])
     with center, st.container(border=True):
         st.markdown('<div class="login-heading"><div class="login-logo">S</div><div class="section-kicker">Student Management</div><h2>Welcome back</h2><p>Sign in to continue to your academic workspace.</p></div>', unsafe_allow_html=True)
+
         login_type = st.radio(
             "Sign in as",
             ["Admin", "Student"],
@@ -158,6 +134,9 @@ elif not st.session_state["logged_in"]:
         )
 
         if login_type == "Admin":
+
+            # ---------------- ADMIN LOGIN ----------------
+
             with st.form("admin_login_form"):
                 username = st.text_input("Username")
                 password = st.text_input("Password", type="password")
@@ -165,6 +144,7 @@ elif not st.session_state["logged_in"]:
 
             if login:
                 result = login_admin(username.strip(), password)
+
                 if result == "admin":
                     st.session_state["logged_in"] = True
                     st.session_state["role"] = result
@@ -173,7 +153,47 @@ elif not st.session_state["logged_in"]:
                 else:
                     st.error("Invalid username or password!")
 
+            # ---------------- ADMIN SIGN UP ----------------
+
+            st.markdown(
+                '<p style="text-align:center; margin-top:1rem;">New user? <b>Sign Up</b> below.</p>',
+                unsafe_allow_html=True
+            )
+
+            with st.expander("Sign Up as Admin", expanded=False):
+
+                with st.form("admin_signup_form"):
+                    new_username = st.text_input("Create Username")
+                    new_password = st.text_input("Create Password", type="password")
+                    confirm_password = st.text_input("Confirm Password", type="password")
+
+                    signup = st.form_submit_button(
+                        "Create Admin Account",
+                        use_container_width=True
+                    )
+
+                if signup:
+                    if new_username.strip() and new_password and confirm_password:
+
+                        if new_password == confirm_password:
+                            try:
+                                create_admin(new_username.strip(), new_password)
+                                queue_message("success", "Admin account created successfully! You can now log in.")
+                                st.rerun()
+
+                            except sqlite3.IntegrityError:
+                                st.error("This username is already registered!")
+
+                        else:
+                            st.error("Passwords do not match!")
+
+                    else:
+                        st.warning("Please fill all fields!")
+
         else:
+
+            # ---------------- STUDENT LOGIN ----------------
+
             with st.form("student_login_form"):
                 student_id_input = st.text_input("Student ID")
                 password = st.text_input("Password", type="password")
@@ -182,6 +202,7 @@ elif not st.session_state["logged_in"]:
             if login:
                 clean_student_id = student_id_input.strip()
                 result = login_student(clean_student_id, password)
+
                 if result == "student":
                     st.session_state["logged_in"] = True
                     st.session_state["role"] = result
@@ -953,5 +974,3 @@ if st.session_state.get("logged_in"):
         '<div class="footer-note">Student Management System · Academic records made simple</div>',
         unsafe_allow_html=True
     )
-
-
