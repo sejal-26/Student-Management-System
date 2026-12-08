@@ -4,13 +4,6 @@
 
 A web-based Student Management System built using **Python, Streamlit, and SQLite**. It provides an easy-to-use interface for managing student records, attendance, academic results, and student accounts.
 
-## 🌐 Live Demo
-
-The application is deployed using Streamlit Community Cloud.
-
-**Live Website:** [Student Management System](https://student-management-system-73vkxndpdv8pybinwtktmi.streamlit.app)
-
-
 
 ## ✨ Features
 
@@ -89,13 +82,13 @@ Student Management/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sejal-26/Student-Management-System.git
 ```
 
 ### 2. Navigate to the project folder
 
 ```bash
-cd "Student Management"
+cd Student-Management-System
 ```
 
 ### 3. Create a virtual environment
@@ -139,3 +132,4 @@ The main objective of this project is to simplify student record management thro
 **Sejal Malviya**
 
 Student Management System — Python Project
+
